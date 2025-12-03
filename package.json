@@ -1,0 +1,16 @@
+{
+  "name": "taskforge",
+  "version": "1.0.0",
+  "description": "Single-page TaskForge planner using Node and OpenAI",
+  "type": "module",
+  "scripts": {
+    "taskforge": "node server.js",
+    "start": "node server.js",
+    "lint": "echo \"No linter configured\""
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "openai": "^4.74.0"
+  }
+}

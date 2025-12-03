@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskForge Planner</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Jason Garcia's TaskForge · Construction Planner</p>
+        <h1>Turn messy project requests into actionable plans</h1>
+        <p class="lede">
+          Paste any contractor or homeowner request, then generate a structured JSON plan with phases, tasks, materials,
+          and risks.
+        </p>
+      </div>
+      <div class="badge">AI powered</div>
+    </header>
+
+    <main class="content">
+      <section class="input-panel card">
+        <div class="section-header">
+          <div>
+            <p class="label">Project Request</p>
+            <h2>Describe the job</h2>
+          </div>
+          <button id="demo-fill" class="ghost-btn" type="button">Fill sample</button>
+        </div>
+        <form id="prompt-form">
+          <label class="sr-only" for="prompt">Project request</label>
+          <textarea id="prompt" name="prompt" rows="8"
+            placeholder="Example: Remodel master bath with new tile shower, heated floors, and updated lighting..."
+            required></textarea>
+          <div class="actions">
+            <button id="submit-btn" type="submit" class="primary-btn">Generate plan</button>
+            <p class="hint">AI Agent Challenge 12-3-2025</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="output-panel card">
+        <div class="section-header">
+          <div>
+            <p class="label">Results</p>
+            <h2>JSON response</h2>
+          </div>
+          <div class="status" id="status-pill">Idle</div>
+        </div>
+        <div id="progress-wrap" class="progress-wrap hidden" aria-hidden="true">
+          <div class="progress-meta">
+            <div class="progress-text">
+              <span class="progress-label">Working...</span>
+              <span class="progress-note">Can take up to two minutes for detailed response.</span>
+            </div>
+            <span id="timer" class="progress-timer">00:00</span>
+          </div>
+          <div class="progress-bar">
+            <span id="progress-fill" class="progress-fill"></span>
+          </div>
+        </div>
+        <pre id="output" class="output">Waiting for input...</pre>
+      </section>
+    </main>
+
+    <section class="log-panel card">
+      <div class="section-header">
+        <div>
+          <p class="label">Activity</p>
+          <h2>Request log</h2>
+        </div>
+      </div>
+      <ul id="log-list" class="log-list"></ul>
+    </section>
+  </div>
+
+  <script src="/script.js" type="module"></script>
+</body>
+
+</html>
